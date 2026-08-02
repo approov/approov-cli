@@ -58,7 +58,19 @@ and every command still works. Browse all versions on the
 
 Universal build — one download works on both Apple silicon (arm64) and Intel (amd64) Macs.
 
-**Installer package (recommended)**
+<!-- PLACEHOLDER: the tap is not yet serving from this repo. approov/homebrew-cli#12 must merge
+     first, and approov-cli must be public. Until then `brew install` fails. -->
+
+**Homebrew** *(coming soon)*
+
+```bash
+brew tap approov/cli
+brew install approov
+```
+
+Upgrade later with `brew upgrade approov`. Works on macOS and on Linux.
+
+**Installer package (recommended today)**
 
 Download `approov-<VERSION>-darwin-universal.pkg` from the
 [latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it. The CLI is
@@ -153,19 +165,30 @@ Expand-Archive approov.zip -DestinationPath "$env:LOCALAPPDATA\Approov"
 Both the installer and the executable inside it are signed with an Extended Validation (EV)
 code-signing certificate, so Windows SmartScreen accepts them without a reputation warning.
 
-<!-- PLACEHOLDER: winget is planned but not yet published. The command below is the intended
-     usage and will work only once the manifest is live in microsoft/winget-pkgs. Do not point
-     customers at it until the package actually resolves. Scoop was evaluated and dropped. -->
-
 **Package managers — coming soon**
 
-Once published, the CLI will also be installable with:
+<!-- PLACEHOLDER: neither is live. winget needs the manifest merged into microsoft/winget-pkgs;
+     Scoop needs approov/scoop-approov flipped public (Scoop clones buckets anonymously). -->
+
+Once published, the CLI will also be installable with **winget**, which uses the MSI and so
+installs system-wide with an *Apps & features* entry:
 
 ```powershell
 winget install Approov.CLI
 # or, once the moniker is live:
 winget install approov
 ```
+
+…or with **Scoop**, which installs per-user under `~/scoop` with **no administrator rights and
+no UAC prompt**, and puts `approov` on your `PATH` automatically — the better choice on a
+machine where you cannot elevate:
+
+```powershell
+scoop bucket add approov https://github.com/approov/scoop-approov
+scoop install approov
+```
+
+Upgrade later with `scoop update approov`.
 
 ### Linux
 
@@ -198,6 +221,17 @@ Packages currently target **x86_64 / amd64**. arm64 builds are planned.
 
 <!-- PLACEHOLDER: apt and dnf repositories with signed metadata are planned so that upgrades arrive
      through the normal package manager. Until then the .deb/.rpm must be downloaded per release. -->
+
+<!-- PLACEHOLDER: same gating as macOS — the tap must serve from this repo first. -->
+
+**Homebrew** *(coming soon)*
+
+Homebrew runs on Linux too, and the formula covers it:
+
+```bash
+brew tap approov/cli
+brew install approov
+```
 
 **Package repositories — coming soon**
 
@@ -264,8 +298,18 @@ Full usage documentation, including account setup and every subcommand, lives in
 
 ## Upgrading
 
-Install the newer version the same way you installed the current one — packages and installers upgrade
-in place. To see what you are running:
+If you installed with a package manager, upgrade through it:
+
+```bash
+brew upgrade approov          # macOS / Linux
+```
+```powershell
+winget upgrade Approov.CLI    # Windows, system-wide
+scoop update approov          # Windows, per-user
+```
+
+Otherwise install the newer version the same way you installed the current one — packages and
+installers upgrade in place. To see what you are running:
 
 ```bash
 approov --version
@@ -274,6 +318,18 @@ approov --version
 ---
 
 ## Uninstalling
+
+If you installed with a package manager, remove it the same way:
+
+```bash
+brew uninstall approov        # macOS / Linux
+```
+```powershell
+winget uninstall Approov.CLI  # Windows, system-wide
+scoop uninstall approov       # Windows, per-user
+```
+
+Otherwise:
 
 **macOS**
 
