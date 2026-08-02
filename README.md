@@ -72,13 +72,37 @@ sudo mv approov /usr/local/bin/
 
 ### Windows
 
-**Manual install**
+**Installer (recommended)**
 
-Download `approov-<VERSION>-windows-amd64.zip` from the
-[latest release](https://github.com/approov/approov-cli/releases/latest), unzip it, and place
-`approov.exe` somewhere on your `PATH`.
+Download `approov-<VERSION>-windows-amd64.msi` from the
+[latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
+It installs `approov.exe` to `%ProgramFiles%\Approov`, registers an entry in *Apps & features*
+so it can be upgraded and uninstalled cleanly, and replaces any previously installed version.
 
-With PowerShell:
+Or silently, from an elevated prompt:
+
+```powershell
+$Version = "<VERSION>"
+Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v$Version/approov-$Version-windows-amd64.msi" -OutFile approov.msi
+msiexec /i approov.msi /qn
+```
+
+After installing, add the install directory to your `PATH` so `approov` works from any shell:
+
+```powershell
+[Environment]::SetEnvironmentVariable(
+  "Path",
+  [Environment]::GetEnvironmentVariable("Path", "Machine") + ";$env:ProgramFiles\Approov",
+  "Machine")
+```
+
+Uninstall from *Apps & features*, or with `msiexec /x approov.msi /qn`.
+
+**Manual install (zip)**
+
+If you would rather not use the installer, download
+`approov-<VERSION>-windows-amd64.zip`, unzip it, and place `approov.exe` somewhere on your
+`PATH`.
 
 ```powershell
 $Version = "<VERSION>"
@@ -87,8 +111,8 @@ Expand-Archive approov.zip -DestinationPath "$env:LOCALAPPDATA\Approov"
 # add "$env:LOCALAPPDATA\Approov" to your PATH
 ```
 
-The executable is signed with an Extended Validation (EV) code-signing certificate, so Windows
-SmartScreen accepts it without a reputation warning.
+Both the installer and the executable inside it are signed with an Extended Validation (EV)
+code-signing certificate, so Windows SmartScreen accepts them without a reputation warning.
 
 <!-- PLACEHOLDER: winget and Scoop are planned but not yet published. The commands below are the
      intended usage and will work only once the manifests are live. Do not point customers at them
