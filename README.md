@@ -134,17 +134,18 @@ Expand-Archive approov.zip -DestinationPath "$env:LOCALAPPDATA\Approov"
 Both the installer and the executable inside it are signed with an Extended Validation (EV)
 code-signing certificate, so Windows SmartScreen accepts them without a reputation warning.
 
-<!-- PLACEHOLDER: winget and Scoop are planned but not yet published. The commands below are the
-     intended usage and will work only once the manifests are live. Do not point customers at them
-     until the packages actually resolve. -->
+<!-- PLACEHOLDER: winget is planned but not yet published. The command below is the intended
+     usage and will work only once the manifest is live in microsoft/winget-pkgs. Do not point
+     customers at it until the package actually resolves. Scoop was evaluated and dropped. -->
 
 **Package managers — coming soon**
 
 Once published, the CLI will also be installable with:
 
 ```powershell
-winget install Approov.ApproovCLI      # planned
-scoop bucket add approov https://github.com/approov/scoop-approov ; scoop install approov   # planned
+winget install Approov.CLI
+# or, once the moniker is live:
+winget install approov
 ```
 
 ### Linux
