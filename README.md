@@ -28,8 +28,31 @@ account, apps, devices, policies and secrets.
 
 ## Install
 
-Replace `<VERSION>` with the version you want — for example `3.5.1`. The newest version is always on the
-[latest release page](https://github.com/approov/approov-cli/releases/latest).
+The badge above always shows the current version, and every command below resolves it for you —
+nothing to substitute by hand.
+
+**macOS / Linux** — run this once per shell, then paste any command from this page:
+
+```bash
+VERSION=$(curl -fsSL https://api.github.com/repos/approov/approov-cli/releases/latest \
+  | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
+echo "latest is $VERSION"
+```
+
+**Windows (PowerShell)**:
+
+```powershell
+$Version = (Invoke-RestMethod https://api.github.com/repos/approov/approov-cli/releases/latest).tag_name -replace '^v',''
+"latest is $Version"
+```
+
+To pin a specific version instead, set it yourself — `VERSION=3.6.1` or `$Version = "3.6.1"` —
+and every command still works. Browse all versions on the
+[releases page](https://github.com/approov/approov-cli/releases).
+
+> Both the badge and the commands above resolve the latest **stable** release; pre-releases are
+> skipped. If the version comes back empty, there is no stable release yet — use the
+> [releases page](https://github.com/approov/approov-cli/releases) directly.
 
 ### macOS
 
@@ -44,7 +67,6 @@ installed to `/usr/local/bin/approov`.
 Or from the terminal:
 
 ```bash
-VERSION=<VERSION>
 curl -fL -o approov.pkg \
   "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-darwin-universal.pkg"
 sudo installer -pkg approov.pkg -target /
@@ -55,7 +77,6 @@ sudo installer -pkg approov.pkg -target /
 If you would rather place the binary yourself:
 
 ```bash
-VERSION=<VERSION>
 curl -fL -o approov.tar.gz \
   "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-darwin-universal.tar.gz"
 tar -xzf approov.tar.gz
@@ -85,7 +106,6 @@ picker. It installs for all users, so run it from an **elevated** prompt.
 Or silently, from an elevated prompt:
 
 ```powershell
-$Version = "<VERSION>"
 Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v$Version/approov-$Version-windows-amd64.msi" -OutFile approov.msi
 msiexec /i approov.msi /qn
 ```
@@ -125,7 +145,6 @@ If you would rather not use the installer, download
 `PATH`.
 
 ```powershell
-$Version = "<VERSION>"
 Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v$Version/approov-$Version-windows-amd64.zip" -OutFile approov.zip
 Expand-Archive approov.zip -DestinationPath "$env:LOCALAPPDATA\Approov"
 # add "$env:LOCALAPPDATA\Approov" to your PATH
@@ -153,7 +172,6 @@ winget install approov
 **Tarball (any distribution)**
 
 ```bash
-VERSION=<VERSION>
 curl -fL -o approov.tar.gz \
   "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-linux-amd64.tar.gz"
 tar -xzf approov.tar.gz
@@ -163,7 +181,6 @@ sudo install -m 0755 approov /usr/local/bin/approov
 **Debian / Ubuntu (`.deb`)**
 
 ```bash
-VERSION=<VERSION>
 curl -fL -o approov.deb \
   "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-linux-amd64.deb"
 sudo dpkg -i approov.deb
@@ -172,7 +189,6 @@ sudo dpkg -i approov.deb
 **RHEL / Fedora / SUSE (`.rpm`)**
 
 ```bash
-VERSION=<VERSION>
 curl -fL -o approov.rpm \
   "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-linux-amd64.rpm"
 sudo rpm -i approov.rpm
@@ -198,8 +214,7 @@ over that file. Verifying is strongly recommended, and takes a few seconds.
 **1. Check the checksum**
 
 ```bash
-VERSION=<VERSION>
-BASE="https://github.com/approov/approov-cli/releases/download/v${VERSION}"
+BASE="https://github.com/approov/approov-cli/releases/download/v${VERSION}"   # VERSION resolved above
 curl -fLO "${BASE}/SHA256SUMS"
 sha256sum -c SHA256SUMS --ignore-missing
 ```
