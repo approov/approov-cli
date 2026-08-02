@@ -79,12 +79,32 @@ Download `approov-<VERSION>-windows-amd64.msi` from the
 It installs `approov.exe` to `%ProgramFiles%\Approov`, registers an entry in *Apps & features*
 so it can be upgraded and uninstalled cleanly, and replaces any previously installed version.
 
+The installer runs without prompts — there is no wizard, no options page and no directory
+picker. It installs for all users, so run it from an **elevated** prompt.
+
 Or silently, from an elevated prompt:
 
 ```powershell
 $Version = "<VERSION>"
 Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v$Version/approov-$Version-windows-amd64.msi" -OutFile approov.msi
 msiexec /i approov.msi /qn
+```
+
+**Choosing a different install location.** Pass `INSTALLDIR` to override the default
+`%ProgramFiles%\Approov`:
+
+```powershell
+msiexec /i approov.msi INSTALLDIR="C:\Tools\Approov" /qn
+```
+
+Use a path with no spaces, or quote it as above. The override must be given on the command
+line from an elevated prompt — the installer has no UI in which to choose a location.
+
+**Logging a failed install.** If the install does not behave as expected, capture a verbose
+log and send it to [support@approov.io](mailto:support@approov.io):
+
+```powershell
+msiexec /i approov.msi /qn /l*v approov-install.log
 ```
 
 After installing, add the install directory to your `PATH` so `approov` works from any shell:
