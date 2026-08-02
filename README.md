@@ -287,11 +287,12 @@ gpg --verify approov-${VERSION}-linux-amd64.tar.gz.asc approov-${VERSION}-linux-
 
 ## First steps
 
-Confirm the install and check the version:
+Confirm the install and check the version. Run `approov` with no arguments — it prints the version
+followed by the list of commands. (There is no `--version` flag and no `version` subcommand; the
+no-argument form is the version check, and it exits with status 1 because it also prints usage.)
 
 ```bash
-approov --version
-approov --help
+approov
 ```
 
 <!-- PLACEHOLDER: confirm the canonical CLI reference URL on approov.io and link it directly. -->
@@ -314,10 +315,10 @@ scoop update approov          # Windows, per-user
 ```
 
 Otherwise install the newer version the same way you installed the current one — packages and
-installers upgrade in place. To see what you are running:
+installers upgrade in place. To see what you are running, run it with no arguments:
 
 ```bash
-approov --version
+approov
 ```
 
 ---
@@ -361,7 +362,7 @@ Questions, problems, or something that looks wrong with a download?
 
 **[support@approov.io](mailto:support@approov.io)**
 
-Please include your operating system and architecture, the CLI version (`approov --version`), the exact
+Please include your operating system and architecture, the CLI version (the first line printed by running `approov` with no arguments), the exact
 command you ran, and the full output. If the problem is with a download or a signature check, tell us
 which release and which asset.
 
