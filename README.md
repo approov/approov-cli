@@ -105,15 +105,40 @@ sudo mv approov /usr/local/bin/
 
 ### Windows
 
-**Installer (recommended)**
+**Setup wizard (recommended)**
+
+Download `approov-<VERSION>-windows-amd64-setup.exe` from the
+[latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
+
+This is a **graphical installer** — it opens a normal setup wizard where you can choose the
+install location and tick **"Add to system PATH"** so `approov` works from any terminal. It
+registers an entry in *Apps & features* and installs an uninstaller. Requires administrator
+rights, as it installs for all users.
+
+```powershell
+Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v$Version/approov-$Version-windows-amd64-setup.exe" -OutFile approov-setup.exe
+.\approov-setup.exe
+```
+
+It also supports an unattended install, which selects every component including the PATH entry:
+
+```powershell
+.\approov-setup.exe /S
+```
+
+Uninstall from *Apps & features*, or run `uninstall.exe` from the install directory.
+
+**MSI installer (for automated deployment)**
 
 Download `approov-<VERSION>-windows-amd64.msi` from the
 [latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
 It installs `approov.exe` to `%ProgramFiles%\Approov`, registers an entry in *Apps & features*
 so it can be upgraded and uninstalled cleanly, and replaces any previously installed version.
 
-The installer runs without prompts — there is no wizard, no options page and no directory
-picker. It installs for all users, so run it from an **elevated** prompt.
+The MSI has **no user interface** — no wizard, no options page and no directory picker. It is
+intended for scripted and managed deployment (winget, Intune, Group Policy); if you want to
+click through an installer, use the setup wizard above. It installs for all users, so run it
+from an **elevated** prompt.
 
 Or silently, from an elevated prompt:
 
@@ -139,7 +164,8 @@ log and send it to [support@approov.io](mailto:support@approov.io):
 msiexec /i approov.msi /qn /l*v approov-install.log
 ```
 
-After installing, add the install directory to your `PATH` so `approov` works from any shell:
+The MSI does not modify `PATH` (the setup wizard does). After installing, add the install
+directory yourself so `approov` works from any shell:
 
 ```powershell
 [Environment]::SetEnvironmentVariable(
@@ -162,8 +188,9 @@ Expand-Archive approov.zip -DestinationPath "$env:LOCALAPPDATA\Approov"
 # add "$env:LOCALAPPDATA\Approov" to your PATH
 ```
 
-Both the installer and the executable inside it are signed with an Extended Validation (EV)
-code-signing certificate, so Windows SmartScreen accepts them without a reputation warning.
+The setup wizard, the MSI and the `approov.exe` inside them are all signed with an Extended
+Validation (EV) code-signing certificate, so Windows SmartScreen accepts them without a
+reputation warning. All three carry the identical signed executable.
 
 **Package managers — coming soon**
 
@@ -337,7 +364,8 @@ Otherwise:
 sudo rm /usr/local/bin/approov
 ```
 
-**Windows** — delete `approov.exe` and remove its directory from your `PATH`.
+**Windows** — if you used the setup wizard or the MSI, uninstall from *Apps & features*. If you
+used the zip, delete `approov.exe` and remove its directory from your `PATH`.
 
 **Linux**
 
