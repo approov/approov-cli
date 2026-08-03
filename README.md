@@ -260,12 +260,48 @@ sha256sum -c SHA256SUMS --ignore-missing
 
 On macOS use `shasum -a 256 -c SHA256SUMS --ignore-missing`.
 
-**2. Check the PGP signature**
+**2. Import the Approov signing key** (once — skip if you already have it)
+
+```bash
+gpg --keyserver hkps://keys.openpgp.org --recv-keys C771F0E002E89F5BAB8AB977BD92D991C53ACA91
+```
+
+Also available from `hkps://keyserver.ubuntu.com`. Confirm you received the right key:
+
+```bash
+gpg --fingerprint C771F0E002E89F5BAB8AB977BD92D991C53ACA91
+```
+
+```
+pub   rsa4096 2026-08-03 [C] [expires: 2031-08-02]
+      C771 F0E0 02E8 9F5B AB8A  B977 BD92 D991 C53A CA91
+uid           Approov Releases <support@approov.io>
+sub   rsa4096 2026-08-03 [S] [expires: 2028-08-02]
+      A30E D464 05D5 B687 7828  C1BF 118C CD57 5A44 D1E0
+```
+
+The value to trust is the **primary** fingerprint, `C771F0E0…C53ACA91`. Signatures are made by the
+signing subkey `A30ED464…5A44D1E0`, which is rotated periodically; the primary is not. If a
+fingerprint you fetch does not match the one above, stop and email
+[support@approov.io](mailto:support@approov.io) before installing anything.
+
+**3. Check the PGP signature**
 
 ```bash
 curl -fLO "${BASE}/SHA256SUMS.asc"
 gpg --verify SHA256SUMS.asc SHA256SUMS
 ```
+
+Expected output:
+
+```
+gpg: Good signature from "Approov Releases <support@approov.io>"
+Primary key fingerprint: C771 F0E0 02E8 9F5B AB8A  B977 BD92 D991 C53A CA91
+```
+
+`gpg: WARNING: This key is not certified with a trusted signature!` alongside a *good* signature is
+normal. It means only that you have not personally signed the key — the signature itself is valid.
+A **bad** signature, or a different fingerprint, is what matters.
 
 A good signature confirms the checksum file came from Approov and was not modified in transit.
 
@@ -275,13 +311,13 @@ Individual Linux artifacts also ship their own `.asc` detached signature, verifi
 gpg --verify approov-${VERSION}-linux-amd64.tar.gz.asc approov-${VERSION}-linux-amd64.tar.gz
 ```
 
-<!-- PLACEHOLDER: publish the Approov signing key fingerprint and a keyserver / URL to fetch it from,
-     then document `gpg --recv-keys <FINGERPRINT>` here. Verification instructions are incomplete
-     without a trustworthy way to obtain the public key. -->
-
-> **Getting the Approov public key.** The public key used for these signatures, and its fingerprint,
-> will be published here. Until then, contact [support@approov.io](mailto:support@approov.io) if you
-> need to verify signatures.
+> **About the signing key.** Releases are signed by `Approov Releases <support@approov.io>`, an
+> organisational key held by Approov — not by an individual. Its primary key is certify-only and kept
+> offline; only a signing subkey is used to produce release signatures, so that subkey can be replaced
+> without the published fingerprint above ever changing.
+>
+> Anything published before 2026-08-03 was signed with an earlier key and remains verifiable against
+> it. Questions about signatures or key rotation: [support@approov.io](mailto:support@approov.io).
 
 ---
 
