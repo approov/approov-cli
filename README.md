@@ -110,8 +110,9 @@ Uninstall from *Apps & features*, or run `uninstall.exe` from the install direct
 
 Download `approov-<VERSION>-windows-amd64.msi` from the
 [latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
-It installs `approov.exe` to `%ProgramFiles%\Approov`, registers an entry in *Apps & features*
-so it can be upgraded and uninstalled cleanly, and replaces any previously installed version.
+It installs `approov.exe` to `%ProgramFiles%\Approov`, appends that directory to the system
+`PATH`, registers an entry in *Apps & features* so it can be upgraded and uninstalled cleanly,
+and replaces any previously installed version.
 
 The MSI has **no user interface** — no wizard, no options page and no directory picker. It is
 intended for scripted and managed deployment (winget, Intune, Group Policy); if you want to
@@ -133,7 +134,8 @@ msiexec /i approov.msi INSTALLDIR="C:\Tools\Approov" /qn
 ```
 
 Use a path with no spaces, or quote it as above. The override must be given on the command
-line from an elevated prompt — the installer has no UI in which to choose a location.
+line from an elevated prompt — the installer has no UI in which to choose a location. The
+`PATH` entry follows the override.
 
 **Logging a failed install.** If the install does not behave as expected, capture a verbose
 log and send it to [support@approov.io](mailto:support@approov.io):
@@ -142,15 +144,8 @@ log and send it to [support@approov.io](mailto:support@approov.io):
 msiexec /i approov.msi /qn /l*v approov-install.log
 ```
 
-The MSI does not modify `PATH` (the setup wizard does). After installing, add the install
-directory yourself so `approov` works from any shell:
-
-```powershell
-[Environment]::SetEnvironmentVariable(
-  "Path",
-  [Environment]::GetEnvironmentVariable("Path", "Machine") + ";$env:ProgramFiles\Approov",
-  "Machine")
-```
+The `PATH` entry is appended, not replaced, and applies to all users. Open a new terminal after
+installing so it picks up the change.
 
 Uninstall from *Apps & features*, or with `msiexec /x approov.msi /qn`.
 
