@@ -28,9 +28,9 @@ account, apps, devices, policies and secrets.
 
 ## Install
 
-The badge above always shows the current version, and every command below resolves it for you —
-nothing to substitute by hand.
-
+Every command below installs **<!--VERSION-->3.6.1<!--/VERSION-->**, the current release — copy and
+paste as-is, nothing to substitute. To install an older version, take its number from the
+[releases page](https://github.com/approov/approov-cli/releases) and swap it into any URL.
 
 ### macOS
 
@@ -50,7 +50,7 @@ Upgrade later with `brew upgrade approov`. Works on macOS and on Linux.
 
 **Installer package (recommended today)**
 
-Download `approov-<VERSION>-darwin-universal.pkg` from the
+Download `approov-3.6.1-darwin-universal.pkg` from the
 [latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it. The CLI is
 installed to `/usr/local/bin/approov`.
 
@@ -58,7 +58,7 @@ Or from the terminal:
 
 ```bash
 curl -fL -o approov.pkg \
-  "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-darwin-universal.pkg"
+  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-darwin-universal.pkg"
 sudo installer -pkg approov.pkg -target /
 ```
 
@@ -68,7 +68,7 @@ If you would rather place the binary yourself:
 
 ```bash
 curl -fL -o approov.tar.gz \
-  "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-darwin-universal.tar.gz"
+  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-darwin-universal.tar.gz"
 tar -xzf approov.tar.gz
 sudo mv approov /usr/local/bin/
 ```
@@ -85,7 +85,7 @@ sudo mv approov /usr/local/bin/
 
 **Setup wizard (recommended)**
 
-Download `approov-<VERSION>-windows-amd64-setup.exe` from the
+Download `approov-3.6.1-windows-amd64-setup.exe` from the
 [latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
 
 This is a **graphical installer** — it opens a normal setup wizard where you can choose the
@@ -94,7 +94,7 @@ registers an entry in *Apps & features* and installs an uninstaller. Requires ad
 rights, as it installs for all users.
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v$Version/approov-$Version-windows-amd64-setup.exe" -OutFile approov-setup.exe
+Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-windows-amd64-setup.exe" -OutFile approov-setup.exe
 .\approov-setup.exe
 ```
 
@@ -108,7 +108,7 @@ Uninstall from *Apps & features*, or run `uninstall.exe` from the install direct
 
 **MSI installer (for automated deployment)**
 
-Download `approov-<VERSION>-windows-amd64.msi` from the
+Download `approov-3.6.1-windows-amd64.msi` from the
 [latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
 It installs `approov.exe` to `%ProgramFiles%\Approov`, appends that directory to the system
 `PATH`, registers an entry in *Apps & features* so it can be upgraded and uninstalled cleanly,
@@ -122,7 +122,7 @@ from an **elevated** prompt.
 Or silently, from an elevated prompt:
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v$Version/approov-$Version-windows-amd64.msi" -OutFile approov.msi
+Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-windows-amd64.msi" -OutFile approov.msi
 msiexec /i approov.msi /qn
 ```
 
@@ -152,11 +152,11 @@ Uninstall from *Apps & features*, or with `msiexec /x approov.msi /qn`.
 **Manual install (zip)**
 
 If you would rather not use the installer, download
-`approov-<VERSION>-windows-amd64.zip`, unzip it, and place `approov.exe` somewhere on your
+`approov-3.6.1-windows-amd64.zip`, unzip it, and place `approov.exe` somewhere on your
 `PATH`.
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v$Version/approov-$Version-windows-amd64.zip" -OutFile approov.zip
+Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-windows-amd64.zip" -OutFile approov.zip
 Expand-Archive approov.zip -DestinationPath "$env:LOCALAPPDATA\Approov"
 # add "$env:LOCALAPPDATA\Approov" to your PATH
 ```
@@ -196,7 +196,7 @@ Upgrade later with `scoop update approov`.
 
 ```bash
 curl -fL -o approov.tar.gz \
-  "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-linux-amd64.tar.gz"
+  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-linux-amd64.tar.gz"
 tar -xzf approov.tar.gz
 sudo install -m 0755 approov /usr/local/bin/approov
 ```
@@ -205,7 +205,7 @@ sudo install -m 0755 approov /usr/local/bin/approov
 
 ```bash
 curl -fL -o approov.deb \
-  "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-linux-amd64.deb"
+  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-linux-amd64.deb"
 sudo dpkg -i approov.deb
 ```
 
@@ -213,7 +213,7 @@ sudo dpkg -i approov.deb
 
 ```bash
 curl -fL -o approov.rpm \
-  "https://github.com/approov/approov-cli/releases/download/v${VERSION}/approov-${VERSION}-linux-amd64.rpm"
+  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-linux-amd64.rpm"
 sudo rpm -i approov.rpm
 ```
 
@@ -248,7 +248,7 @@ over that file. Verifying is strongly recommended, and takes a few seconds.
 **1. Check the checksum**
 
 ```bash
-BASE="https://github.com/approov/approov-cli/releases/download/v${VERSION}"   # VERSION resolved above
+BASE="https://github.com/approov/approov-cli/releases/download/v3.6.1"
 curl -fLO "${BASE}/SHA256SUMS"
 sha256sum -c SHA256SUMS --ignore-missing
 ```
@@ -303,7 +303,7 @@ A good signature confirms the checksum file came from Approov and was not modifi
 Individual Linux artifacts also ship their own `.asc` detached signature, verifiable the same way:
 
 ```bash
-gpg --verify approov-${VERSION}-linux-amd64.tar.gz.asc approov-${VERSION}-linux-amd64.tar.gz
+gpg --verify approov-3.6.1-linux-amd64.tar.gz.asc approov-3.6.1-linux-amd64.tar.gz
 ```
 
 > **About the signing key.** Releases are signed by `Approov Releases <support@approov.io>`, an
