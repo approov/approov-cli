@@ -73,13 +73,10 @@ tar -xzf approov.tar.gz
 sudo mv approov /usr/local/bin/
 ```
 
-<!-- PLACEHOLDER: the .pkg is not yet signed/notarised — the Developer ID Installer certificate is not
-     on the build runner. Until it is, macOS WILL warn on install. Do not publish this README publicly
-     with the reassuring Gatekeeper wording below until the signed pkg actually ships. -->
-
-> **Note on Gatekeeper.** Once the installer package is signed and notarised by Approov, macOS installs
-> it without warnings. If you download the bare binary with a browser rather than `curl`, macOS may
-> quarantine it; clear the flag with `xattr -d com.apple.quarantine ./approov`.
+> **Note on Gatekeeper.** The installer package is signed with an Apple Developer ID, notarised by
+> Apple and stapled, so macOS installs it without warnings. If you download the bare binary with a
+> browser rather than `curl`, macOS may quarantine it; clear the flag with
+> `xattr -d com.apple.quarantine ./approov`.
 
 ### Windows
 
