@@ -31,28 +31,6 @@ account, apps, devices, policies and secrets.
 The badge above always shows the current version, and every command below resolves it for you —
 nothing to substitute by hand.
 
-**macOS / Linux** — run this once per shell, then paste any command from this page:
-
-```bash
-VERSION=$(curl -fsSL https://api.github.com/repos/approov/approov-cli/releases/latest \
-  | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
-echo "latest is $VERSION"
-```
-
-**Windows (PowerShell)**:
-
-```powershell
-$Version = (Invoke-RestMethod https://api.github.com/repos/approov/approov-cli/releases/latest).tag_name -replace '^v',''
-"latest is $Version"
-```
-
-To pin a specific version instead, set it yourself — `VERSION=3.6.1` or `$Version = "3.6.1"` —
-and every command still works. Browse all versions on the
-[releases page](https://github.com/approov/approov-cli/releases).
-
-> Both the badge and the commands above resolve the latest **stable** release; pre-releases are
-> skipped. If the version comes back empty, there is no stable release yet — use the
-> [releases page](https://github.com/approov/approov-cli/releases) directly.
 
 ### macOS
 
