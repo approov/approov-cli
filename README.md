@@ -101,6 +101,10 @@ It also supports an unattended install, which selects every component including 
 .\approov-setup.exe /S
 ```
 
+**After installing, open a new terminal.** Terminals that were already open keep the `PATH` they
+started with and will not find `approov`. If a freshly opened terminal still cannot find it, sign
+out and back in.
+
 Uninstall from *Apps & features*, or run `uninstall.exe` from the install directory.
 
 **MSI installer (for automated deployment)**
