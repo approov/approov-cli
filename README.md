@@ -28,16 +28,13 @@ account, apps, devices, policies and secrets.
 
 ## Install
 
-Every command below installs **<!--VERSION-->3.6.1<!--/VERSION-->**, the current release — copy and
+Every command below installs **<!--VERSION-->3.7.1<!--/VERSION-->**, the current release — copy and
 paste as-is, nothing to substitute. To install an older version, take its number from the
 [releases page](https://github.com/approov/approov-cli/releases) and swap it into any URL.
 
 ### macOS
 
 Universal build — one download works on both Apple silicon (arm64) and Intel (amd64) Macs.
-
-<!-- PLACEHOLDER: the tap is not yet serving from this repo. approov/homebrew-cli#12 must merge
-     first, and approov-cli must be public. Until then `brew install` fails. -->
 
 **Homebrew** *(coming soon)*
 
@@ -50,15 +47,15 @@ Upgrade later with `brew upgrade approov`. Works on macOS and on Linux.
 
 **Installer package (recommended today)**
 
-Download `approov-3.6.1-darwin-universal.pkg` from the
-[latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it. The CLI is
-installed to `/usr/local/bin/approov`.
+Download `approov-3.7.1-darwin-universal.pkg` from the
+[latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it. The installer
+shows the licence terms, then installs the CLI to `/usr/local/bin/approov`.
 
 Or from the terminal:
 
 ```bash
 curl -fL -o approov.pkg \
-  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-darwin-universal.pkg"
+  "https://github.com/approov/approov-cli/releases/download/v3.7.1/approov-3.7.1-darwin-universal.pkg"
 sudo installer -pkg approov.pkg -target /
 ```
 
@@ -68,7 +65,7 @@ If you would rather place the binary yourself:
 
 ```bash
 curl -fL -o approov.tar.gz \
-  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-darwin-universal.tar.gz"
+  "https://github.com/approov/approov-cli/releases/download/v3.7.1/approov-3.7.1-darwin-universal.tar.gz"
 tar -xzf approov.tar.gz
 sudo mv approov /usr/local/bin/
 ```
@@ -80,63 +77,36 @@ sudo mv approov /usr/local/bin/
 
 ### Windows
 
-**Setup wizard (recommended)**
+**MSI installer (recommended)**
 
-Download `approov-3.6.1-windows-amd64-setup.exe` from the
+Download `approov-3.7.1-windows-amd64.msi` from the
 [latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
 
-This is a **graphical installer** — it opens a normal setup wizard where you can choose the
-install location and tick **"Add to system PATH"** so `approov` works from any terminal. It
-registers an entry in *Apps & features* and installs an uninstaller. Requires administrator
-rights, as it installs for all users.
+The installer shows the licence terms and lets you choose the install directory (default
+`%ProgramFiles%\Approov`). It appends that directory to the system `PATH`, registers an entry in
+*Apps & features*, and replaces any previously installed version. It installs for all users, so
+Windows asks for administrator approval.
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-windows-amd64-setup.exe" -OutFile approov-setup.exe
-.\approov-setup.exe
-```
-
-It also supports an unattended install, which selects every component including the PATH entry:
-
-```powershell
-.\approov-setup.exe /S
+Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.7.1/approov-3.7.1-windows-amd64.msi" -OutFile approov.msi
+.\approov.msi
 ```
 
 **After installing, open a new terminal.** Terminals that were already open keep the `PATH` they
 started with and will not find `approov`. If a freshly opened terminal still cannot find it, sign
 out and back in.
 
-Uninstall from *Apps & features*, or run `uninstall.exe` from the install directory.
-
-**MSI installer (for automated deployment)**
-
-Download `approov-3.6.1-windows-amd64.msi` from the
-[latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
-It installs `approov.exe` to `%ProgramFiles%\Approov`, appends that directory to the system
-`PATH`, registers an entry in *Apps & features* so it can be upgraded and uninstalled cleanly,
-and replaces any previously installed version.
-
-The MSI has **no user interface** — no wizard, no options page and no directory picker. It is
-intended for scripted and managed deployment (winget, Intune, Group Policy); if you want to
-click through an installer, use the setup wizard above. It installs for all users, so run it
-from an **elevated** prompt.
-
-Or silently, from an elevated prompt:
+**Unattended install (scripted and managed deployment).** From an elevated prompt:
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-windows-amd64.msi" -OutFile approov.msi
 msiexec /i approov.msi /qn
 ```
 
-**Choosing a different install location.** Pass `INSTALLDIR` to override the default
-`%ProgramFiles%\Approov`:
+To choose a different install location, pass `INSTALLFOLDER`; the `PATH` entry follows it:
 
 ```powershell
-msiexec /i approov.msi INSTALLDIR="C:\Tools\Approov" /qn
+msiexec /i approov.msi INSTALLFOLDER="C:\Tools\Approov" /qn
 ```
-
-Use a path with no spaces, or quote it as above. The override must be given on the command
-line from an elevated prompt — the installer has no UI in which to choose a location. The
-`PATH` entry follows the override.
 
 **Logging a failed install.** If the install does not behave as expected, capture a verbose
 log and send it to [support@approov.io](mailto:support@approov.io):
@@ -145,31 +115,25 @@ log and send it to [support@approov.io](mailto:support@approov.io):
 msiexec /i approov.msi /qn /l*v approov-install.log
 ```
 
-The `PATH` entry is appended, not replaced, and applies to all users. Open a new terminal after
-installing so it picks up the change.
-
 Uninstall from *Apps & features*, or with `msiexec /x approov.msi /qn`.
 
 **Manual install (zip)**
 
 If you would rather not use the installer, download
-`approov-3.6.1-windows-amd64.zip`, unzip it, and place `approov.exe` somewhere on your
+`approov-3.7.1-windows-amd64.zip`, unzip it, and place `approov.exe` somewhere on your
 `PATH`.
 
 ```powershell
-Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-windows-amd64.zip" -OutFile approov.zip
+Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.7.1/approov-3.7.1-windows-amd64.zip" -OutFile approov.zip
 Expand-Archive approov.zip -DestinationPath "$env:LOCALAPPDATA\Approov"
 # add "$env:LOCALAPPDATA\Approov" to your PATH
 ```
 
-The setup wizard, the MSI and the `approov.exe` inside them are all signed with an Extended
-Validation (EV) code-signing certificate, so Windows SmartScreen accepts them without a
-reputation warning. All three carry the identical signed executable.
+The MSI and the `approov.exe` it installs are Authenticode-signed by **Approov Limited**; the zip
+contains the identical signed executable. Check the signature in the file's *Properties >
+Digital Signatures* tab, or with `Get-AuthenticodeSignature .\approov.exe`.
 
 **Package managers — coming soon**
-
-<!-- PLACEHOLDER: neither is live. winget needs the manifest merged into microsoft/winget-pkgs;
-     Scoop needs approov/scoop-approov flipped public (Scoop clones buckets anonymously). -->
 
 Once published, the CLI will also be installable with **winget**, which uses the MSI and so
 installs system-wide with an *Apps & features* entry:
@@ -197,7 +161,7 @@ Upgrade later with `scoop update approov`.
 
 ```bash
 curl -fL -o approov.tar.gz \
-  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-linux-amd64.tar.gz"
+  "https://github.com/approov/approov-cli/releases/download/v3.7.1/approov-3.7.1-linux-amd64.tar.gz"
 tar -xzf approov.tar.gz
 sudo install -m 0755 approov /usr/local/bin/approov
 ```
@@ -206,7 +170,7 @@ sudo install -m 0755 approov /usr/local/bin/approov
 
 ```bash
 curl -fL -o approov.deb \
-  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-linux-amd64.deb"
+  "https://github.com/approov/approov-cli/releases/download/v3.7.1/approov-3.7.1-linux-amd64.deb"
 sudo dpkg -i approov.deb
 ```
 
@@ -214,16 +178,11 @@ sudo dpkg -i approov.deb
 
 ```bash
 curl -fL -o approov.rpm \
-  "https://github.com/approov/approov-cli/releases/download/v3.6.1/approov-3.6.1-linux-amd64.rpm"
+  "https://github.com/approov/approov-cli/releases/download/v3.7.1/approov-3.7.1-linux-amd64.rpm"
 sudo rpm -i approov.rpm
 ```
 
 Packages currently target **x86_64 / amd64**. arm64 builds are planned.
-
-<!-- PLACEHOLDER: apt and dnf repositories with signed metadata are planned so that upgrades arrive
-     through the normal package manager. Until then the .deb/.rpm must be downloaded per release. -->
-
-<!-- PLACEHOLDER: same gating as macOS — the tap must serve from this repo first. -->
 
 **Homebrew** *(coming soon)*
 
@@ -249,7 +208,7 @@ over that file. Verifying is strongly recommended, and takes a few seconds.
 **1. Check the checksum**
 
 ```bash
-BASE="https://github.com/approov/approov-cli/releases/download/v3.6.1"
+BASE="https://github.com/approov/approov-cli/releases/download/v3.7.1"
 curl -fLO "${BASE}/SHA256SUMS"
 sha256sum -c SHA256SUMS --ignore-missing
 ```
@@ -304,7 +263,7 @@ A good signature confirms the checksum file came from Approov and was not modifi
 Individual Linux artifacts also ship their own `.asc` detached signature, verifiable the same way:
 
 ```bash
-gpg --verify approov-3.6.1-linux-amd64.tar.gz.asc approov-3.6.1-linux-amd64.tar.gz
+gpg --verify approov-3.7.1-linux-amd64.tar.gz.asc approov-3.7.1-linux-amd64.tar.gz
 ```
 
 > **About the signing key.** Releases are signed by `Approov Releases <support@approov.io>`, an
@@ -326,8 +285,6 @@ no-argument form is the version check, and it exits with status 1 because it als
 ```bash
 approov
 ```
-
-<!-- PLACEHOLDER: confirm the canonical CLI reference URL on approov.io and link it directly. -->
 
 Full usage documentation, including account setup and every subcommand, lives in the
 [Approov documentation](https://approov.io/docs/).
@@ -375,8 +332,8 @@ Otherwise:
 sudo rm /usr/local/bin/approov
 ```
 
-**Windows** — if you used the setup wizard or the MSI, uninstall from *Apps & features*. If you
-used the zip, delete `approov.exe` and remove its directory from your `PATH`.
+**Windows** — if you used the MSI, uninstall from *Apps & features*. If you used the zip, delete
+`approov.exe` and remove its directory from your `PATH`.
 
 **Linux**
 
