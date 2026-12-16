@@ -303,8 +303,8 @@ If you installed with a package manager, upgrade through it:
 brew upgrade approov          # macOS / Linux
 ```
 ```powershell
-winget upgrade Approov.CLI    # Windows, system-wide
 scoop update approov          # Windows, per-user
+winget upgrade Approov.CLI    # Windows, system-wide (once live on winget)
 ```
 
 Otherwise install the newer version the same way you installed the current one — packages and
@@ -324,8 +324,8 @@ If you installed with a package manager, remove it the same way:
 brew uninstall approov        # macOS / Linux
 ```
 ```powershell
-winget uninstall Approov.CLI  # Windows, system-wide
 scoop uninstall approov       # Windows, per-user
+winget uninstall Approov.CLI  # Windows, system-wide (once live on winget)
 ```
 
 Otherwise:
