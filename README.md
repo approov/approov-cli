@@ -1,57 +1,53 @@
 # Approov CLI
 
-Official signed downloads for the **Approov CLI** — the command-line tool for managing your Approov
-account, apps, devices, policies and secrets.
+Command-line tool for managing your Approov account: apps, devices, policies and secrets.
 
 [![Latest release](https://img.shields.io/github/v/release/approov/approov-cli?label=latest&sort=semver)](https://github.com/approov/approov-cli/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/approov/approov-cli/total?label=downloads)](https://github.com/approov/approov-cli/releases)
 
-> This repository contains **release downloads only** — no source code. Every binary published here is
-> signed, and every release ships checksums with a detached PGP signature so you can verify what you
-> downloaded before you run it.
+<p>
+  <a href="#macos"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/macos-dark.svg"><img src=".github/assets/macos-light.svg" width="18" height="18" alt=""></picture> macOS</a> &nbsp;&middot;&nbsp;
+  <a href="#windows"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/windows-dark.svg"><img src=".github/assets/windows-light.svg" width="18" height="18" alt=""></picture> Windows</a> &nbsp;&middot;&nbsp;
+  <a href="#linux"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/linux-dark.svg"><img src=".github/assets/linux-light.svg" width="18" height="18" alt=""></picture> Linux</a>
+</p>
 
----
-
-## Contents
-
-- [Install](#install)
-  - [macOS](#macos)
-  - [Windows](#windows)
-  - [Linux](#linux)
-- [Verify your download](#verify-your-download)
-- [First steps](#first-steps)
-- [Upgrading](#upgrading)
-- [Uninstalling](#uninstalling)
-- [Support](#support)
-
----
+The macOS and Windows binaries are code signed (Apple Developer ID and Authenticode). Every release
+also has a `SHA256SUMS` file with a PGP signature, see [Verify your download](#verify-your-download).
 
 ## Install
 
-Every command below installs **<!--VERSION-->3.7.1<!--/VERSION-->**, the current release — copy and
-paste as-is, nothing to substitute. To install an older version, take its number from the
-[releases page](https://github.com/approov/approov-cli/releases) and swap it into any URL.
+The commands below install **<!--VERSION-->3.7.1<!--/VERSION-->**. For an older version, take its
+number from the [releases page](https://github.com/approov/approov-cli/releases) and put it in the URL.
 
-### macOS
+<a id="macos"></a>
 
-Universal build — one download works on both Apple silicon (arm64) and Intel (amd64) Macs.
+### <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/macos-dark.svg"><img src=".github/assets/macos-light.svg" width="22" height="22" alt=""></picture> macOS
 
-**Homebrew** *(coming soon)*
+One universal build runs on both Apple silicon and Intel Macs.
+
+**Homebrew (recommended)**
 
 ```bash
 brew tap approov/cli
 brew install approov
 ```
 
-Upgrade later with `brew upgrade approov`. Works on macOS and on Linux.
+Upgrade with `brew upgrade approov`.
 
-**Installer package (recommended today)**
+Homebrew 7 and later refuse formulae from taps you haven't trusted. If `brew install` says
+*Refusing to load formula … from untrusted tap*, trust the tap once and install again:
+
+```bash
+brew trust approov/cli
+```
+
+**Installer package**
 
 Download `approov-3.7.1-darwin-universal.pkg` from the
-[latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it. The installer
-shows the licence terms, then installs the CLI to `/usr/local/bin/approov`.
+[latest release](https://github.com/approov/approov-cli/releases/latest) and open it. It shows the
+licence terms and installs the CLI to `/usr/local/bin/approov`.
 
-Or from the terminal:
+From the terminal:
 
 ```bash
 curl -fL -o approov.pkg \
@@ -59,9 +55,7 @@ curl -fL -o approov.pkg \
 sudo installer -pkg approov.pkg -target /
 ```
 
-**Bare binary**
-
-If you would rather place the binary yourself:
+**Binary only**
 
 ```bash
 curl -fL -o approov.tar.gz \
@@ -70,21 +64,21 @@ tar -xzf approov.tar.gz
 sudo mv approov /usr/local/bin/
 ```
 
-> **Note on Gatekeeper.** The installer package is signed with an Apple Developer ID, notarised by
-> Apple and stapled, so macOS installs it without warnings. If you download the bare binary with a
-> browser rather than `curl`, macOS may quarantine it; clear the flag with
-> `xattr -d com.apple.quarantine ./approov`.
+The installer package is signed, notarised and stapled, so macOS installs it without warnings. If you
+download the binary with a browser instead of `curl`, macOS may quarantine it. Clear that with
+`xattr -d com.apple.quarantine ./approov`.
 
-### Windows
+<a id="windows"></a>
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/windows-dark.svg"><img src=".github/assets/windows-light.svg" width="22" height="22" alt=""></picture> Windows
 
 **MSI installer (recommended)**
 
 Download `approov-3.7.1-windows-amd64.msi` from the
-[latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it.
+[latest release](https://github.com/approov/approov-cli/releases/latest) and run it.
 
-The installer shows the licence terms and lets you choose the install directory (default
-`%ProgramFiles%\Approov`). It appends that directory to the system `PATH`, registers an entry in
-*Apps & features*, and replaces any previously installed version. It installs for all users, so
+It shows the licence terms, lets you pick the install folder (default `%ProgramFiles%\Approov`), adds
+that folder to the system `PATH` and replaces any older version. It installs for all users, so
 Windows asks for administrator approval.
 
 ```powershell
@@ -92,24 +86,23 @@ Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download
 .\approov.msi
 ```
 
-**After installing, open a new terminal.** Terminals that were already open keep the `PATH` they
-started with and will not find `approov`. If a freshly opened terminal still cannot find it, sign
-out and back in.
+Open a new terminal afterwards. Terminals that were already open keep their old `PATH` and won't
+find `approov`. If a new terminal still can't find it, sign out and back in.
 
-**Unattended install (scripted and managed deployment).** From an elevated prompt:
+Silent install from an elevated prompt:
 
 ```powershell
 msiexec /i approov.msi /qn
 ```
 
-To choose a different install location, pass `INSTALLFOLDER`; the `PATH` entry follows it:
+To install somewhere else, set `INSTALLFOLDER`. The `PATH` entry follows it:
 
 ```powershell
 msiexec /i approov.msi INSTALLFOLDER="C:\Tools\Approov" /qn
 ```
 
-**Logging a failed install.** If the install does not behave as expected, capture a verbose
-log and send it to [support@approov.io](mailto:support@approov.io):
+If the install fails, run it again with logging and send the log to
+[support@approov.io](mailto:support@approov.io):
 
 ```powershell
 msiexec /i approov.msi /qn /l*v approov-install.log
@@ -117,11 +110,9 @@ msiexec /i approov.msi /qn /l*v approov-install.log
 
 Uninstall from *Apps & features*, or with `msiexec /x approov.msi /qn`.
 
-**Manual install (zip)**
+**Zip**
 
-If you would rather not use the installer, download
-`approov-3.7.1-windows-amd64.zip`, unzip it, and place `approov.exe` somewhere on your
-`PATH`.
+Download `approov-3.7.1-windows-amd64.zip`, unzip it and put `approov.exe` somewhere on your `PATH`:
 
 ```powershell
 Invoke-WebRequest -Uri "https://github.com/approov/approov-cli/releases/download/v3.7.1/approov-3.7.1-windows-amd64.zip" -OutFile approov.zip
@@ -129,33 +120,45 @@ Expand-Archive approov.zip -DestinationPath "$env:LOCALAPPDATA\Approov"
 # add "$env:LOCALAPPDATA\Approov" to your PATH
 ```
 
-The MSI and the `approov.exe` it installs are Authenticode-signed by **Approov Limited**; the zip
-contains the identical signed executable. Check the signature in the file's *Properties >
-Digital Signatures* tab, or with `Get-AuthenticodeSignature .\approov.exe`.
+The MSI and `approov.exe` are Authenticode signed by **Approov Limited**, and the zip has the same
+signed executable. You can check it under *Properties > Digital Signatures*, or with
+`Get-AuthenticodeSignature .\approov.exe`.
 
-**Package managers — coming soon**
+**Scoop**
 
-Once published, the CLI will also be installable with **winget**, which uses the MSI and so
-installs system-wide with an *Apps & features* entry:
-
-```powershell
-winget install Approov.CLI
-# or, once the moniker is live:
-winget install approov
-```
-
-…or with **Scoop**, which installs per-user under `~/scoop` with **no administrator rights and
-no UAC prompt**, and puts `approov` on your `PATH` automatically — the better choice on a
-machine where you cannot elevate:
+Scoop installs for your user only under `~/scoop`, with no administrator rights or UAC prompt, and
+adds `approov` to your `PATH`. Use it on machines where you can't elevate:
 
 ```powershell
 scoop bucket add approov https://github.com/approov/scoop-approov
 scoop install approov
 ```
 
-Upgrade later with `scoop update approov`.
+Upgrade with `scoop update approov`.
 
-### Linux
+**winget** *(coming soon)*
+
+Submitted to winget and waiting for Microsoft's approval. It uses the MSI, so it installs for all
+users:
+
+```powershell
+winget install Approov.CLI
+```
+
+<a id="linux"></a>
+
+### <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/linux-dark.svg"><img src=".github/assets/linux-light.svg" width="22" height="22" alt=""></picture> Linux
+
+Linux packages are x86_64 / amd64 only for now. arm64 is planned.
+
+**Homebrew**
+
+```bash
+brew tap approov/cli
+brew install approov
+```
+
+On Homebrew 7 and later, run `brew trust approov/cli` first if it refuses the untrusted tap.
 
 **Tarball (any distribution)**
 
@@ -182,28 +185,9 @@ curl -fL -o approov.rpm \
 sudo rpm -i approov.rpm
 ```
 
-Packages currently target **x86_64 / amd64**. arm64 builds are planned.
-
-**Homebrew** *(coming soon)*
-
-Homebrew runs on Linux too, and the formula covers it:
-
-```bash
-brew tap approov/cli
-brew install approov
-```
-
-**Package repositories — coming soon**
-
-Signed `apt` and `dnf` repositories are planned, so that upgrades arrive through your normal package
-manager rather than a manual download.
-
----
-
 ## Verify your download
 
-Every release includes `SHA256SUMS` covering all assets, plus `SHA256SUMS.asc`, a detached PGP signature
-over that file. Verifying is strongly recommended, and takes a few seconds.
+Each release has `SHA256SUMS`, covering every file, and `SHA256SUMS.asc`, its PGP signature.
 
 **1. Check the checksum**
 
@@ -215,13 +199,13 @@ sha256sum -c SHA256SUMS --ignore-missing
 
 On macOS use `shasum -a 256 -c SHA256SUMS --ignore-missing`.
 
-**2. Import the Approov signing key** (once — skip if you already have it)
+**2. Import the Approov signing key** (first time only)
 
 ```bash
 gpg --keyserver hkps://keys.openpgp.org --recv-keys C771F0E002E89F5BAB8AB977BD92D991C53ACA91
 ```
 
-Also available from `hkps://keyserver.ubuntu.com`. Confirm you received the right key:
+It is also on `hkps://keyserver.ubuntu.com`. Check you have the right key:
 
 ```bash
 gpg --fingerprint C771F0E002E89F5BAB8AB977BD92D991C53ACA91
@@ -235,93 +219,69 @@ sub   rsa4096 2026-08-03 [S] [expires: 2028-08-02]
       A30E D464 05D5 B687 7828  C1BF 118C CD57 5A44 D1E0
 ```
 
-The value to trust is the **primary** fingerprint, `C771F0E0…C53ACA91`. Signatures are made by the
-signing subkey `A30ED464…5A44D1E0`, which is rotated periodically; the primary is not. If a
-fingerprint you fetch does not match the one above, stop and email
-[support@approov.io](mailto:support@approov.io) before installing anything.
+Trust the **primary** fingerprint, `C771F0E0…C53ACA91`. Releases are signed with the subkey
+`A30ED464…5A44D1E0`, which we rotate from time to time. The primary stays the same. If the
+fingerprint you get doesn't match, don't install anything and email
+[support@approov.io](mailto:support@approov.io).
 
-**3. Check the PGP signature**
+**3. Check the signature**
 
 ```bash
 curl -fLO "${BASE}/SHA256SUMS.asc"
 gpg --verify SHA256SUMS.asc SHA256SUMS
 ```
 
-Expected output:
+You should see:
 
 ```
 gpg: Good signature from "Approov Releases <support@approov.io>"
 Primary key fingerprint: C771 F0E0 02E8 9F5B AB8A  B977 BD92 D991 C53A CA91
 ```
 
-`gpg: WARNING: This key is not certified with a trusted signature!` alongside a *good* signature is
-normal. It means only that you have not personally signed the key — the signature itself is valid.
-A **bad** signature, or a different fingerprint, is what matters.
+`gpg: WARNING: This key is not certified with a trusted signature!` next to a good signature is
+normal. It only means you haven't signed the key yourself.
 
-A good signature confirms the checksum file came from Approov and was not modified in transit.
-
-Individual Linux artifacts also ship their own `.asc` detached signature, verifiable the same way:
+The Linux `.tar.gz`, `.deb` and `.rpm` files each have their own `.asc` signature too:
 
 ```bash
 gpg --verify approov-3.7.1-linux-amd64.tar.gz.asc approov-3.7.1-linux-amd64.tar.gz
 ```
 
-> **About the signing key.** Releases are signed by `Approov Releases <support@approov.io>`, an
-> organisational key held by Approov — not by an individual. Its primary key is certify-only and kept
-> offline; only a signing subkey is used to produce release signatures, so that subkey can be replaced
-> without the published fingerprint above ever changing.
->
-> Anything published before 2026-08-03 was signed with an earlier key and remains verifiable against
-> it. Questions about signatures or key rotation: [support@approov.io](mailto:support@approov.io).
-
----
-
 ## First steps
 
-Confirm the install and check the version. Run `approov` with no arguments — it prints the version
-followed by the list of commands. (There is no `--version` flag and no `version` subcommand; the
-no-argument form is the version check, and it exits with status 1 because it also prints usage.)
+Run `approov` with no arguments to check the install. It prints the version, then the list of
+commands.
 
 ```bash
 approov
 ```
 
-Full usage documentation, including account setup and every subcommand, lives in the
-[Approov documentation](https://approov.io/docs/).
-
----
+For account setup and every command, see the [Approov documentation](https://approov.io/docs/).
 
 ## Upgrading
 
-If you installed with a package manager, upgrade through it:
+Upgrade through the package manager you installed with:
 
 ```bash
 brew upgrade approov          # macOS / Linux
 ```
 ```powershell
-winget upgrade Approov.CLI    # Windows, system-wide
 scoop update approov          # Windows, per-user
+winget upgrade Approov.CLI    # Windows, system-wide (once live on winget)
 ```
 
-Otherwise install the newer version the same way you installed the current one — packages and
-installers upgrade in place. To see what you are running, run it with no arguments:
-
-```bash
-approov
-```
-
----
+Otherwise install the new version the same way as before. Packages and installers upgrade in place.
 
 ## Uninstalling
 
-If you installed with a package manager, remove it the same way:
+With a package manager:
 
 ```bash
 brew uninstall approov        # macOS / Linux
 ```
 ```powershell
-winget uninstall Approov.CLI  # Windows, system-wide
 scoop uninstall approov       # Windows, per-user
+winget uninstall Approov.CLI  # Windows, system-wide (once live on winget)
 ```
 
 Otherwise:
@@ -332,30 +292,24 @@ Otherwise:
 sudo rm /usr/local/bin/approov
 ```
 
-**Windows** — if you used the MSI, uninstall from *Apps & features*. If you used the zip, delete
-`approov.exe` and remove its directory from your `PATH`.
+**Windows**: uninstall the MSI from *Apps & features*. For the zip, delete `approov.exe` and remove
+its folder from your `PATH`.
 
 **Linux**
 
 ```bash
-sudo apt remove approov     # if installed from .deb
-sudo rpm -e approov         # if installed from .rpm
-sudo rm /usr/local/bin/approov   # if installed from the tarball
+sudo apt remove approov          # .deb
+sudo rpm -e approov              # .rpm
+sudo rm /usr/local/bin/approov   # tarball
 ```
-
----
 
 ## Support
 
-Questions, problems, or something that looks wrong with a download?
+Email [support@approov.io](mailto:support@approov.io). Issues are turned off on this repository, so
+that includes bug reports.
 
-**[support@approov.io](mailto:support@approov.io)**
+Please include your OS and architecture, the CLI version (the first line `approov` prints), the
+command you ran and its full output. For a download or signature problem, tell us the release and
+file name.
 
-Please include your operating system and architecture, the CLI version (the first line printed by running `approov` with no arguments), the exact
-command you ran, and the full output. If the problem is with a download or a signature check, tell us
-which release and which asset.
-
-Issues are disabled on this repository — it holds published downloads only, so
-[support@approov.io](mailto:support@approov.io) is the right route for everything, including bug reports.
-
-More about Approov: [approov.io](https://approov.io) · [documentation](https://approov.io/docs/)
+[approov.io](https://approov.io) · [Documentation](https://approov.io/docs/)
