@@ -36,7 +36,7 @@ paste as-is, nothing to substitute. To install an older version, take its number
 
 Universal build — one download works on both Apple silicon (arm64) and Intel (amd64) Macs.
 
-**Homebrew** *(coming soon)*
+**Homebrew (recommended)**
 
 ```bash
 brew tap approov/cli
@@ -45,7 +45,14 @@ brew install approov
 
 Upgrade later with `brew upgrade approov`. Works on macOS and on Linux.
 
-**Installer package (recommended today)**
+Homebrew 7 and later only load formulae from taps you have trusted. If `brew install` reports
+*Refusing to load formula … from untrusted tap*, run this once and install again:
+
+```bash
+brew trust approov/cli
+```
+
+**Installer package**
 
 Download `approov-3.7.1-darwin-universal.pkg` from the
 [latest release](https://github.com/approov/approov-cli/releases/latest) and double-click it. The installer
@@ -133,20 +140,11 @@ The MSI and the `approov.exe` it installs are Authenticode-signed by **Approov L
 contains the identical signed executable. Check the signature in the file's *Properties >
 Digital Signatures* tab, or with `Get-AuthenticodeSignature .\approov.exe`.
 
-**Package managers — coming soon**
+**Scoop**
 
-Once published, the CLI will also be installable with **winget**, which uses the MSI and so
-installs system-wide with an *Apps & features* entry:
-
-```powershell
-winget install Approov.CLI
-# or, once the moniker is live:
-winget install approov
-```
-
-…or with **Scoop**, which installs per-user under `~/scoop` with **no administrator rights and
-no UAC prompt**, and puts `approov` on your `PATH` automatically — the better choice on a
-machine where you cannot elevate:
+Scoop installs per-user under `~/scoop` with **no administrator rights and no UAC prompt**, and
+puts `approov` on your `PATH` automatically. That makes it the better choice on a machine where
+you cannot elevate:
 
 ```powershell
 scoop bucket add approov https://github.com/approov/scoop-approov
@@ -154,6 +152,15 @@ scoop install approov
 ```
 
 Upgrade later with `scoop update approov`.
+
+**winget** *(coming soon)*
+
+The package has been submitted to winget and will be installable once Microsoft approves it.
+winget uses the MSI and so installs system-wide with an *Apps & features* entry:
+
+```powershell
+winget install Approov.CLI
+```
 
 ### Linux
 
@@ -184,19 +191,17 @@ sudo rpm -i approov.rpm
 
 Packages currently target **x86_64 / amd64**. arm64 builds are planned.
 
-**Homebrew** *(coming soon)*
+**Homebrew**
 
-Homebrew runs on Linux too, and the formula covers it:
+Homebrew runs on Linux too, and the formula covers it (x86_64 / amd64):
 
 ```bash
 brew tap approov/cli
 brew install approov
 ```
 
-**Package repositories — coming soon**
-
-Signed `apt` and `dnf` repositories are planned, so that upgrades arrive through your normal package
-manager rather than a manual download.
+On Homebrew 7 and later, run `brew trust approov/cli` once first if the install refuses to load
+the formula from an untrusted tap.
 
 ---
 
