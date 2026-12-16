@@ -261,23 +261,12 @@ Primary key fingerprint: C771 F0E0 02E8 9F5B AB8A  B977 BD92 D991 C53A CA91
 
 `gpg: WARNING: This key is not certified with a trusted signature!` alongside a *good* signature is
 normal. It means only that you have not personally signed the key — the signature itself is valid.
-A **bad** signature, or a different fingerprint, is what matters.
-
-A good signature confirms the checksum file came from Approov and was not modified in transit.
 
 Individual Linux artifacts also ship their own `.asc` detached signature, verifiable the same way:
 
 ```bash
 gpg --verify approov-3.7.1-linux-amd64.tar.gz.asc approov-3.7.1-linux-amd64.tar.gz
 ```
-
-> **About the signing key.** Releases are signed by `Approov Releases <support@approov.io>`, an
-> organisational key held by Approov — not by an individual. Its primary key is certify-only and kept
-> offline; only a signing subkey is used to produce release signatures, so that subkey can be replaced
-> without the published fingerprint above ever changing.
->
-> Anything published before 2026-08-03 was signed with an earlier key and remains verifiable against
-> it. Questions about signatures or key rotation: [support@approov.io](mailto:support@approov.io).
 
 ---
 
