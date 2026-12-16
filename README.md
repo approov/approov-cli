@@ -6,9 +6,10 @@ account, apps, devices, policies and secrets.
 [![Latest release](https://img.shields.io/github/v/release/approov/approov-cli?label=latest&sort=semver)](https://github.com/approov/approov-cli/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/approov/approov-cli/total?label=downloads)](https://github.com/approov/approov-cli/releases)
 
-> This repository contains **release downloads only** — no source code. Every binary published here is
-> signed, and every release ships checksums with a detached PGP signature so you can verify what you
-> downloaded before you run it.
+> This repository contains **release downloads only** — no source code. macOS and Windows binaries
+> carry embedded code signatures (Apple Developer ID and Authenticode), Linux artifacts ship detached
+> PGP signatures, and every release includes checksums with a detached PGP signature so you can verify
+> what you downloaded before you run it.
 
 ---
 
