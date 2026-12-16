@@ -15,9 +15,9 @@ account, apps, devices, policies and secrets.
 ## Contents
 
 - [Install](#install)
-  - [macOS](#macos)
-  - [Windows](#windows)
-  - [Linux](#linux)
+  - [🍎 macOS](#-macos)
+  - [🪟 Windows](#-windows)
+  - [🐧 Linux](#-linux)
 - [Verify your download](#verify-your-download)
 - [First steps](#first-steps)
 - [Upgrading](#upgrading)
@@ -32,7 +32,7 @@ Every command below installs **<!--VERSION-->3.7.1<!--/VERSION-->**, the current
 paste as-is, nothing to substitute. To install an older version, take its number from the
 [releases page](https://github.com/approov/approov-cli/releases) and swap it into any URL.
 
-### macOS
+### 🍎 macOS
 
 Universal build — one download works on both Apple silicon (arm64) and Intel (amd64) Macs.
 
@@ -82,7 +82,7 @@ sudo mv approov /usr/local/bin/
 > browser rather than `curl`, macOS may quarantine it; clear the flag with
 > `xattr -d com.apple.quarantine ./approov`.
 
-### Windows
+### 🪟 Windows
 
 **MSI installer (recommended)**
 
@@ -162,7 +162,7 @@ winget uses the MSI and so installs system-wide with an *Apps & features* entry:
 winget install Approov.CLI
 ```
 
-### Linux
+### 🐧 Linux
 
 **Tarball (any distribution)**
 
@@ -283,9 +283,8 @@ gpg --verify approov-3.7.1-linux-amd64.tar.gz.asc approov-3.7.1-linux-amd64.tar.
 
 ## First steps
 
-Confirm the install and check the version. Run `approov` with no arguments — it prints the version
-followed by the list of commands. (There is no `--version` flag and no `version` subcommand; the
-no-argument form is the version check, and it exits with status 1 because it also prints usage.)
+Confirm the install and check the version. Run `approov` with no arguments: it prints the version
+followed by the list of commands.
 
 ```bash
 approov
