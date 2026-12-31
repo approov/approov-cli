@@ -178,11 +178,28 @@ sha256sum -c SHA256SUMS --ignore-missing
 Get-Content .\SHA256SUMS
 ```
 
-You can also check the MSI or extracted `approov.exe` under **Properties → Digital Signatures**. The publisher is **Approov Limited**.
+**Publisher signature on macOS** · Check the installer package in Terminal.
+
+```bash
+pkgutil --check-signature approov-3.7.1-darwin-universal.pkg
+```
+
+Look for `Notarization: trusted by the Apple notary service` and `Developer ID Installer: Approov Limited (653V7L98XW)`. To see the certificate without Terminal, open the package from Finder and click the lock icon in the installer window.
+
+For the standalone binary, extract the archive and check `approov`.
+
+```bash
+codesign --verify --strict --verbose=2 approov
+codesign -dv --verbose=2 approov
+```
+
+Look for `valid on disk` and `Developer ID Application: Approov Limited (653V7L98XW)`.
+
+**Publisher signature on Windows** · Open **Properties → Digital Signatures** for the MSI or the extracted `approov.exe`. The publisher is **Approov Limited**.
 
 </details>
 
-If the signature, fingerprint or checksum fails to match, stop and [contact support](#support) before installing.
+If a signature, fingerprint, publisher or checksum fails to match, stop and [contact support](#support) before installing.
 
 <a id="upgrading"></a>
 <a id="uninstalling"></a>
