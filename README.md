@@ -89,7 +89,11 @@ scoop bucket add approov https://github.com/approov/scoop-approov
 scoop install approov
 ```
 
-The WinGet package is awaiting Microsoft approval.
+To install the same MSI for all users from a terminal, use **WinGet**. Windows asks for administrator approval.
+
+```powershell
+winget install --id Approov.CLI --exact
+```
 
 <details>
 <summary>Portable ZIP, silent installation and troubleshooting</summary>
@@ -211,6 +215,7 @@ If a signature, fingerprint, publisher or checksum fails to match, stop and [con
 
 - **Homebrew** · `brew upgrade approov`
 - **Scoop** · `scoop update approov`
+- **WinGet** · `winget upgrade --id Approov.CLI --exact`
 - **Installer or Linux package** · [Install the latest version](#install) over the existing one.
 - **ZIP or tarball** · Replace the executable with the new one.
 
@@ -221,6 +226,7 @@ If a signature, fingerprint, publisher or checksum fails to match, stop and [con
 
 - **Homebrew** · `brew uninstall approov`
 - **Scoop** · `scoop uninstall approov`
+- **WinGet** · `winget uninstall --id Approov.CLI --exact`
 - **Windows MSI** · Open **Settings → Apps → Installed apps** and uninstall Approov.
 - **Windows ZIP** · Delete `approov.exe` and remove its folder from `PATH` if you added it.
 - **Debian or Ubuntu** · `sudo apt remove approov`
