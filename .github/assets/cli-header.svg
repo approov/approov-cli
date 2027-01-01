@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" width="960" height="176" role="img" aria-labelledby="title">
+  <title id="title">Approov CLI</title>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".2">
+      <stop stop-color="#08142e"/><stop offset=".57" stop-color="#102853"/><stop offset="1" stop-color="#0a2145"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#009bdf" stop-opacity=".5"/><stop offset="1" stop-color="#0088ec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".85" y2="1">
+      <stop stop-color="#a8fff5"/><stop offset=".48" stop-color="#37dfdc"/><stop offset="1" stop-color="#3e91ff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#135384"/><stop offset="1" stop-color="#0a255f"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#93deff" opacity=".24"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white"/>
+    </linearGradient>
+    <mask id="screen"><rect width="960" height="176" fill="url(#fade)"/></mask>
+    <clipPath id="frame"><rect width="960" height="176" rx="18"/></clipPath>
+    <path id="shield" d="M0-58 52-38V-4Q52 37 0 63Q-52 37-52-4V-38Z"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="176" fill="url(#night)"/>
+    <ellipse cx="768" cy="92" rx="230" ry="186" fill="url(#glow)"/>
+    <g mask="url(#screen)">
+      <rect width="960" height="176" fill="url(#dots)"/>
+      <g fill="none" stroke="#57baff" stroke-width="1.5" opacity=".42">
+        <path d="M450 38H602L641 77H885L920 42H985M535 130H615L640 105H890L932 147H965"/>
+        <path d="M575 7H646L685 46H852L890 8H945M580 169H655L692 132H852L889 169H990"/>
+        <path d="M483 92H975" stroke-dasharray="5 9"/>
+      </g>
+      <g fill="#60e6ed"><circle cx="602" cy="38" r="3"/><circle cx="615" cy="130" r="3"/>
+        <circle cx="920" cy="42" r="3"/><circle cx="889" cy="169" r="3"/></g>
+    </g>
+    <g transform="translate(765 85)" stroke-linejoin="round" stroke-linecap="round">
+      <g fill="none" stroke="#5deadd">
+        <use href="#shield" transform="scale(1.55)" opacity=".18"/>
+        <use href="#shield" transform="scale(1.26)" opacity=".5"/>
+      </g>
+      <use href="#shield" fill="url(#glass)" stroke="url(#edge)" stroke-width="5"/>
+      <path d="M0-54 48-35V-4Q48 34 0 58Z" fill="#3cbced" opacity=".14"/>
+      <path d="m-22-2 15 15 30-32" stroke="#8bffec" stroke-width="10" fill="none"/>
+    </g>
+    <path d="m54 67 23 21-23 21m34 1h27" fill="none" stroke="#58eed6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="145" y="112" font-family="Helvetica Neue,Arial,sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#fff">Approov <tspan fill="#69efe0">CLI</tspan></text>
+  </g>
+</svg>
